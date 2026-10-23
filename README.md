@@ -1,54 +1,35 @@
-# sv
+<p align="center">
+  <img src="src/assets/icon.png" width="128" alt="SchenkiBär app icon: a bear holding a present">
+</p>
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+# SchenkiBär – Privacy Policy
 
-## Creating a project
+The privacy policy page of [SchenkiBär](https://github.com/Groschenroman/SchenkiBaer), an iPhone app for collecting gift ideas. In short: the app collects no data at all. The page says so in German and English, in a dark and a light theme, with the app's bear peeking up from the bottom edge, reading along and nodding now and then.
 
-If you're seeing this, you've probably already done this step. Congrats!
+It's a single static page, built with SvelteKit, TypeScript and Tailwind CSS.
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+## Development
 
 ```sh
-# recreate this project
-npx sv@1.1.1 create --template minimal --types ts --add eslint playwright="demo:no" tailwindcss="plugins:none" sveltekit-adapter="adapter:static" --install npm SchenkiBaer
+npm install
+npm run dev        # local server with live reload
+npm run check      # type check
+npm run lint       # ESLint
+npm test           # Playwright end-to-end tests
 ```
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+## Deployment
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+writes the finished site as plain HTML, CSS and JavaScript to `build/`. Copy that folder's contents to any static web host.
+
+## The bear
+
+The bear at the bottom (`src/routes/Bear.svelte`) is drawn from the same shapes as the app's bear and icon (`Design/make_bear.py` in the app's repository), in the colours of the dark app icon.
+
+## License
+
+The SchenkiBär privacy policy page, including its code, the bear and the app icon, is vibe-coded 2026 by [Groschenroman](https://github.com/Groschenroman) using Anthropic's CLAUDE CODE model "Opus 5.5" and licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may share and adapt it for non-commercial purposes, as long as you credit the author and share your changes under the same license. See [LICENSE](LICENSE) for the full text.
