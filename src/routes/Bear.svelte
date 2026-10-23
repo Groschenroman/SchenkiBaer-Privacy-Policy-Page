@@ -1,12 +1,68 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
+	let head: SVGGElement;
+	let brows: SVGGElement;
+	let gaze: SVGGElement;
 	let eyes: SVGGElement;
 
-	// Blinks now and then: mostly every few seconds, sometimes after a long stare, sometimes twice in a row.
 	onMount(() => {
 		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 		let timer: ReturnType<typeof setTimeout>;
+		let alive = true;
+
+		const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+		const between = (min: number, max: number) => min + Math.random() * (max - min);
+
+		// Distances are in the units of the part's drawing: the canvas for the head, the head for brows and gaze.
+		const move = (part: SVGGElement, x: number, y: number, ms: number) => {
+			part.style.transition = `transform ${ms}ms ease-out`;
+			part.style.transform = `translate(${x}px, ${y}px)`;
+		};
+
+		// Raises head and brows and reads the text above, line by line: the eyes hop along a line,
+		// then sweep back to the start of the next one.
+		const read = async (lines: number) => {
+			move(head, 0, -26, 500);
+			move(brows, 0, -32, 400);
+			let y = -66;
+			for (let line = 0; line < lines && alive; line++) {
+				move(gaze, -36, y, 160);
+				await wait(between(160, 260));
+				const hops = 3 + Math.floor(Math.random() * 3);
+				for (let hop = 1; hop <= hops && alive; hop++) {
+					move(gaze, -36 + (72 * hop) / hops, y, 70);
+					await wait(between(180, 380));
+				}
+				y += 4;
+			}
+		};
+
+		// Looks straight at the visitor and nods: yes, that's how it is.
+		const approve = async () => {
+			move(gaze, 0, 0, 250);
+			move(brows, 0, 0, 400);
+			move(head, 0, 0, 400);
+			await wait(between(500, 900));
+			const nod = [0, 30, 0, 18, 0].map((y) => ({ transform: `translate(0px, ${y}px)` }));
+			await head.animate(nod, { duration: 1000, easing: 'ease-in-out' }).finished;
+			await wait(between(500, 1000));
+		};
+
+		(async () => {
+			while (alive) {
+				if (reduceMotion.matches) {
+					// Keeps still, looking up at the text.
+					move(head, 0, -26, 0);
+					move(brows, 0, -32, 0);
+					move(gaze, 0, -60, 0);
+					await wait(1000);
+					continue;
+				}
+				await read(3 + Math.floor(Math.random() * 5));
+				if (alive) await approve();
+			}
+		})();
 
 		const blink = () =>
 			eyes.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.08)' }, { transform: 'scaleY(1)' }], {
@@ -14,6 +70,7 @@
 				easing: 'ease-in-out'
 			});
 
+		// Blinks now and then: mostly every few seconds, sometimes after a long stare, sometimes twice in a row.
 		const schedule = () => {
 			const pause = Math.min(1200 - Math.log(Math.random()) * 2800, 10000);
 			timer = setTimeout(() => {
@@ -26,12 +83,15 @@
 		};
 
 		schedule();
-		return () => clearTimeout(timer);
+		return () => {
+			alive = false;
+			clearTimeout(timer);
+		};
 	});
 </script>
 
 <!-- The bear's head and paws, drawn from Design/make_bear.py in the iOS app's repository -->
-<svg class="block w-full" viewBox="0 450 1300 574" aria-hidden="true" focusable="false">
+<svg class="block w-full" viewBox="0 420 1300 604" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
       <stop offset="0" style="stop-color: var(--fur-light)"/>
@@ -103,7 +163,7 @@
     <stop offset="0" style="stop-color: var(--fur)"/><stop offset="1" style="stop-color: var(--fur-shade)"/>
   </radialGradient>
   <ellipse cx="650" cy="1160" rx="430" ry="250" fill="url(#shoulders)"/>
-  <g transform="translate(650 432) scale(0.62) translate(-512 0)">
+  <g bind:this={head} style="transform: translate(0px, -26px)"><g transform="translate(650 432) scale(0.62) translate(-512 0)">
         <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
     <circle cx="804" cy="180" r="140" fill="url(#earRight)"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
@@ -112,9 +172,11 @@
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="url(#head)"/>
         <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" fill="url(#head)"/>
-        <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" style="fill: var(--fur-shade)"/>
+    <g bind:this={brows} style="transform: translate(0px, -32px)">
+    <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" style="fill: var(--fur-shade)"/>
     <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" style="fill: var(--fur-shade)"/>
-    <g transform="translate(0 -14)"><g class="eyes" bind:this={eyes}>
+    </g>
+    <g bind:this={gaze} style="transform: translate(0px, -60px)"><g class="eyes" bind:this={eyes}>
         <ellipse cx="366" cy="424" rx="48" ry="56" fill="#211A16"/>
     <ellipse cx="658" cy="424" rx="48" ry="56" fill="#211A16"/>
     <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
@@ -134,7 +196,7 @@
           fill="none" stroke="#2A211D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" style="fill: var(--fur-shade)"/>
-  </g>
+  </g></g>
   <g transform="translate(110 160) scale(0.85)">
       <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(10 -16)" style="fill: var(--fur-deep)" opacity="0.55"/>
       <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" fill="url(#paw)"/>
