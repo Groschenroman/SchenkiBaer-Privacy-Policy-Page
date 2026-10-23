@@ -2,7 +2,7 @@
   <img src=".github/app-icon-rounded.png" width="128" alt="SchenkiBär app icon: a bear holding a present">
 </p>
 
-# SchenkiBär – Privacy Policy
+# SchenkiBär – Privacy Policy Page
 
 The privacy policy page of [SchenkiBär](https://github.com/Groschenroman/SchenkiBaer), an iPhone app for collecting gift ideas. In short: the app collects no data at all. The page says so in German and English, in a dark and a light theme, with the app's bear peeking up from the bottom edge, reading along and nodding now and then.
 
