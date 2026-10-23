@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Bear from './Bear.svelte';
+	import icon from '../assets/icon.png';
 
 	function toggleTheme() {
 		const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
@@ -44,8 +45,7 @@
 
 	<main class="mx-auto flex max-w-2xl flex-col items-center gap-12 px-6 pt-16 pb-12 text-center">
 		<header class="flex flex-col items-center gap-6">
-			<img src="/icon.png" alt="" width="160" height="160" class="rounded-[22.5%] light:hidden" />
-			<img src="/icon-light.png" alt="" width="160" height="160" class="hidden rounded-[22.5%] light:block" />
+			<img src={icon} alt="" width="160" height="160" class="rounded-[22.5%]" />
 			<h1 class="text-5xl font-bold text-accent">SchenkiBär</h1>
 		</header>
 

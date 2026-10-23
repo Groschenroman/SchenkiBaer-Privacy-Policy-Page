@@ -9,6 +9,7 @@
 	--page: #15100d;
 	--text: #f6eee3;
 	--accent: #b89cf2;
+	/* The bear's fur, as in the dark app icon, in both themes */
 	--fur-light: #835939;
 	--fur: #69482e;
 	--fur-shade: #533823;
@@ -20,10 +21,6 @@
 	--page: #f6eee3;
 	--text: #15100d;
 	--accent: #6e3fa3;
-	--fur-light: #9d6f4c;
-	--fur: #835b3d;
-	--fur-shade: #6a482e;
-	--fur-deep: #4d3522;
 }
 
 @theme inline {
