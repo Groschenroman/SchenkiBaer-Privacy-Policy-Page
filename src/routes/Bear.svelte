@@ -2,7 +2,9 @@
 	import { onMount } from 'svelte';
 
 	let head: SVGGElement;
-	let crown: SVGElement[] = [];
+	let crown: SVGGElement;
+	let tuft: SVGPathElement;
+	let glints: SVGGElement;
 	let face: SVGGElement;
 	let underside: SVGGElement;
 	let nose: SVGGElement;
@@ -27,12 +29,17 @@
 			set(part, `translate(${x}px, ${y}px)`, ms);
 
 		// Raises the head and tips it back (1) or holds it upright (0). Tipping back shortens the head, moves the
-		// face up and the ears and tuft on top down, as they turn away. Seen from below, the snout shows more of its
-		// underside, and nose and mouth sit higher on it.
+		// face up and the ears and tuft on top down, as they turn away: the tuft goes behind the head, so the copy
+		// in front fades out over the one behind. Seen from below, the snout shows more of its underside, nose and
+		// mouth sit higher on it, and the light catches the eyes higher up.
 		const tilt = (back: number, ms: number) => {
 			set(head, `translate(0px, ${-26 * back}px) scale(1, ${1 - 0.05 * back})`, ms);
 			move(face, 0, -22 * back, ms);
-			for (const part of crown) move(part, 0, 20 * back, ms);
+			move(crown, 0, 20 * back, ms);
+			move(tuft, 0, 20 * back, ms);
+			tuft.style.transition += `, opacity ${ms}ms ease-out`;
+			tuft.style.opacity = `${1 - back}`;
+			move(glints, 0, -10 * back, ms);
 			set(underside, `scale(1, ${1 + 0.7 * back})`, ms);
 			move(nose, 0, -28 * back, ms);
 		};
@@ -145,16 +152,17 @@
   </radialGradient>
   <ellipse cx="650" cy="1160" rx="430" ry="250" fill="url(#shoulders)"/>
   <g class="head" bind:this={head} style="transform: translate(0px, -26px) scale(1, 0.95)"><g transform="translate(650 432) scale(0.62) translate(-512 0)">
-    <g bind:this={crown[0]} style="transform: translate(0px, 20px)">
+    <g bind:this={crown} style="transform: translate(0px, 20px)">
     <circle cx="220" cy="180" r="140" fill="url(#iconEar)"/>
     <circle cx="804" cy="180" r="140" fill="url(#iconEarRight)"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
     <ellipse cx="784" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
+    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" style="fill: var(--fur-shade)"/>
     </g>
         <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="url(#icon)"/>
-    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" bind:this={crown[1]} style="fill: var(--fur-shade); transform: translate(0px, 20px)"/>
+    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" bind:this={tuft} style="fill: var(--fur-shade); transform: translate(0px, 20px); opacity: 0"/>
     <g bind:this={face} style="transform: translate(0px, -22px)">
     <g bind:this={brows} style="transform: translate(0px, -32px)">
     <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" style="fill: var(--fur-shade)"/>
@@ -163,10 +171,12 @@
     <g bind:this={gaze} style="transform: translate(0px, -60px)"><g class="eyes" bind:this={eyes}>
         <ellipse cx="366" cy="424" rx="48" ry="56" fill="#211A16"/>
     <ellipse cx="658" cy="424" rx="48" ry="56" fill="#211A16"/>
+    <g bind:this={glints} style="transform: translate(0px, -10px)">
     <circle cx="349" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="641" cy="402" r="17" fill="#FFFFFF" opacity="0.9"/>
     <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
+    </g>
     </g></g>
         <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#icon)"/>
     <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#icon)"/>
