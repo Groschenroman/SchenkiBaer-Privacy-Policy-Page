@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 
 	let head: SVGGElement;
+	let crown: SVGElement[] = [];
+	let face: SVGGElement;
 	let brows: SVGGElement;
 	let gaze: SVGGElement;
 	let eyes: SVGGElement;
@@ -15,15 +17,25 @@
 		const between = (min: number, max: number) => min + Math.random() * (max - min);
 
 		// Distances are in the units of the part's drawing: the canvas for the head, the head for brows and gaze.
-		const move = (part: SVGGElement, x: number, y: number, ms: number) => {
+		const set = (part: SVGElement, transform: string, ms: number) => {
 			part.style.transition = `transform ${ms}ms ease-out`;
-			part.style.transform = `translate(${x}px, ${y}px)`;
+			part.style.transform = transform;
+		};
+		const move = (part: SVGElement, x: number, y: number, ms: number) =>
+			set(part, `translate(${x}px, ${y}px)`, ms);
+
+		// Raises the head and tips it back (1) or holds it upright (0). Tipping back shortens the head, moves the
+		// face up and the ears and tuft on top down, as they turn away.
+		const tilt = (back: number, ms: number) => {
+			set(head, `translate(0px, ${-26 * back}px) scale(1, ${1 - 0.05 * back})`, ms);
+			move(face, 0, -22 * back, ms);
+			for (const part of crown) move(part, 0, 20 * back, ms);
 		};
 
-		// Raises head and brows and reads the text above, line by line: the eyes hop along a line,
+		// Looks up, raising the brows, and reads the text above, line by line: the eyes hop along a line,
 		// then sweep back to the start of the next one.
 		const read = async (lines: number) => {
-			move(head, 0, -26, 500);
+			tilt(1, 600);
 			move(brows, 0, -32, 400);
 			let y = -66;
 			for (let line = 0; line < lines && alive; line++) {
@@ -42,7 +54,7 @@
 		const approve = async () => {
 			move(gaze, 0, 0, 250);
 			move(brows, 0, 0, 400);
-			move(head, 0, 0, 400);
+			tilt(0, 400);
 			await wait(between(500, 900));
 			const nod = [0, 30, 0, 18, 0].map((y) => ({ transform: `translate(0px, ${y}px)` }));
 			await head.animate(nod, { duration: 1000, easing: 'ease-in-out' }).finished;
@@ -53,7 +65,7 @@
 			while (alive) {
 				if (reduceMotion.matches) {
 					// Keeps still, looking up at the text.
-					move(head, 0, -26, 0);
+					tilt(1, 0);
 					move(brows, 0, -32, 0);
 					move(gaze, 0, -60, 0);
 					await wait(1000);
@@ -163,15 +175,18 @@
     <stop offset="0" style="stop-color: var(--fur)"/><stop offset="1" style="stop-color: var(--fur-shade)"/>
   </radialGradient>
   <ellipse cx="650" cy="1160" rx="430" ry="250" fill="url(#shoulders)"/>
-  <g bind:this={head} style="transform: translate(0px, -26px)"><g transform="translate(650 432) scale(0.62) translate(-512 0)">
-        <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
+  <g class="head" bind:this={head} style="transform: translate(0px, -26px) scale(1, 0.95)"><g transform="translate(650 432) scale(0.62) translate(-512 0)">
+    <g bind:this={crown[0]} style="transform: translate(0px, 20px)">
+    <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
     <circle cx="804" cy="180" r="140" fill="url(#earRight)"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
     <ellipse cx="784" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
+    </g>
         <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
              C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="url(#head)"/>
-        <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" fill="url(#head)"/>
+    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" fill="url(#head)" bind:this={crown[1]} style="transform: translate(0px, 20px)"/>
+    <g bind:this={face} style="transform: translate(0px, -22px)">
     <g bind:this={brows} style="transform: translate(0px, -32px)">
     <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" style="fill: var(--fur-shade)"/>
     <path d="M722 352 C704 302 642 284 604 314 C640 310 686 324 722 352 Z" style="fill: var(--fur-shade)"/>
@@ -196,6 +211,7 @@
           fill="none" stroke="#2A211D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" style="fill: var(--fur-shade)"/>
+    </g>
   </g></g>
   <g transform="translate(110 160) scale(0.85)">
       <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(10 -16)" style="fill: var(--fur-deep)" opacity="0.55"/>
@@ -210,6 +226,11 @@
 </svg>
 
 <style>
+	.head {
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+	}
+
 	.eyes {
 		transform-box: fill-box;
 		transform-origin: center;
