@@ -4,21 +4,6 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<script>
-			// Before the first paint: the visitor's choice, else their system's, else dark.
-			(() => {
-				const prefersLight = matchMedia('(prefers-color-scheme: light)');
-				const apply = () => {
-					let choice = null;
-					try {
-						choice = localStorage.getItem('theme');
-					} catch {}
-					document.documentElement.dataset.theme = choice ?? (prefersLight.matches ? 'light' : 'dark');
-				};
-				apply();
-				prefersLight.addEventListener('change', apply);
-			})();
-		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

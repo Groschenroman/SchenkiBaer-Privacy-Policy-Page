@@ -7,20 +7,20 @@ test('shows the privacy statement in both languages', async ({ page }) => {
 	await expect(page.locator('section[lang="en"]')).toContainText('does not collect any data');
 });
 
-test('remembers switching from dark to light', async ({ page }) => {
-	await page.emulateMedia({ colorScheme: 'dark' });
+test('shows the app icon', async ({ page }) => {
 	await page.goto('/');
-	const html = page.locator('html');
-	await expect(html).toHaveAttribute('data-theme', 'dark');
-
-	await page.getByRole('button', { name: 'Light Mode' }).click();
-	await expect(html).toHaveAttribute('data-theme', 'light');
-	await page.reload();
-	await expect(page.getByRole('button', { name: 'Dark Mode' })).toBeVisible();
+	const loaded = await page.locator('header img').evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth > 0));
+	expect(loaded).toBe(true);
 });
 
-test('follows a system preference for light', async ({ page }) => {
+test('stays dark when the system prefers light', async ({ page }) => {
 	await page.emulateMedia({ colorScheme: 'light' });
 	await page.goto('/');
-	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+	await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(21, 16, 13)');
+});
+
+test('shows the contact address without a mailto link', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByText('5h4ex8oa7')).toBeVisible();
+	await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
 });

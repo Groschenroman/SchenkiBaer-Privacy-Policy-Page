@@ -4,7 +4,7 @@
 
 # SchenkiBär – Privacy Policy Page
 
-The privacy policy page of [SchenkiBär](https://github.com/Groschenroman/SchenkiBaer), an iPhone app for collecting gift ideas. In short: the app collects no data at all. The page says so in German and English, in a dark and a light theme, with the app's bear peeking up from the bottom edge, reading along and nodding now and then.
+The privacy policy page of [SchenkiBär](https://github.com/Groschenroman/SchenkiBaer), an iPhone app for collecting gift ideas. In short: the app collects no data at all. The page says so in German and English, in the dark theme of the app, with the app's bear peeking up from the bottom edge, reading along and nodding now and then.
 
 It's a single static page, built with SvelteKit, TypeScript and Tailwind CSS.
 
@@ -24,7 +24,7 @@ npm test           # Playwright end-to-end tests
 npm run build
 ```
 
-writes the finished site as plain HTML, CSS and JavaScript to `build/`. Copy that folder's contents to any static web host.
+writes the finished site as plain HTML, CSS and JavaScript to `build/`. Copy that folder's contents to any static web host, at the domain's root or in any folder: all paths in it are relative. Files that the page references by their name, like the app icon, go in `static/` and are linked with `asset()` from `$app/paths`.
 
 ## The bear
 

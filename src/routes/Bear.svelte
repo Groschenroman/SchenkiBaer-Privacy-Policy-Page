@@ -29,11 +29,10 @@
 		const move = (part: SVGElement, x: number, y: number, ms: number) =>
 			set(part, `translate(${x}px, ${y}px)`, ms);
 
-		// Moves the head, and its outline that the paws' shadows are cut to (it's drawn where the head is drawn).
-		const placed = ' translate(650px, 432px) scale(0.62) translate(-512px, 0px)';
+		// Moves the head, and its outline that the paws' shadows are cut to.
 		const moveHead = (transform: string, ms: number) => {
 			set(head, transform, ms);
-			set(headOutline, transform + placed, ms);
+			set(headOutline, transform, ms);
 		};
 
 		// Raises the head and tips it back (1) or holds it upright (0). Tipping back shortens the head, moves the
@@ -78,7 +77,7 @@
 			await wait(between(500, 900));
 			const nod = [0, 30, 0, 18, 0].map((y) => ({ transform: `translate(0px, ${y}px)` }));
 			const timing = { duration: 1000, easing: 'ease-in-out' };
-			headOutline.animate(nod.map(({ transform }) => ({ transform: transform + placed })), timing);
+			headOutline.animate(nod, timing);
 			await head.animate(nod, timing).finished;
 			await wait(between(500, 1000));
 		};
@@ -154,10 +153,11 @@
     </radialGradient>
     <clipPath id="headAndShoulders">
       <ellipse cx="650" cy="1160" rx="430" ry="250"/>
-      <path class="head" bind:this={headOutline} d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
-             C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
-             C84 760 39 600 64 420 C94 200 264 90 512 90 Z"
-            style="transform: translate(0px, -26px) scale(1, 0.95) translate(650px, 432px) scale(0.62) translate(-512px, 0px)"/>
+      <!-- The head's outline where the head is drawn, so it moves along with the same transform -->
+      <path class="head" bind:this={headOutline} d="M650 487.8 C803.76 487.8 909.16 556 927.76 692.4 C943.26 804 915.36 903.2 865.76 952.8 L893.66 977.6 L847.16 976.36 L860.8 1011.7 L809.96 993.1
+             C766.56 1027.2 704.56 1042.7 650 1042.7 C595.44 1042.7 533.44 1027.2 490.04 993.1 L439.2 1011.7 L452.84 976.36 L406.34 977.6 L434.24 952.8
+             C384.64 903.2 356.74 804 372.24 692.4 C390.84 556 496.24 487.8 650 487.8 Z"
+            style="transform: translate(0px, -26px) scale(1, 0.95)"/>
     </clipPath>
     <clipPath id="muzzleOutline">
       <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
@@ -214,7 +214,7 @@
     </g>
   </g></g>
   <!-- the paws' shadows, only where they fall on the bear -->
-  <g clip-path="url(#headAndShoulders)" style="fill: var(--fur-deep)" opacity="0.55">
+  <g clip-path="url(#headAndShoulders)" fill="#211A16" opacity="0.7">
     <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(110 160) scale(0.85) translate(10 -16)"/>
     <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(1300 0) scale(-1 1) translate(110 160) scale(0.85) translate(10 -16)"/>
   </g>
