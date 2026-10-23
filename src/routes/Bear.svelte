@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 
 	let head: SVGGElement;
+	let headOutline: SVGPathElement;
 	let crown: SVGGElement;
 	let tuft: SVGPathElement;
 	let glints: SVGGElement;
@@ -28,12 +29,19 @@
 		const move = (part: SVGElement, x: number, y: number, ms: number) =>
 			set(part, `translate(${x}px, ${y}px)`, ms);
 
+		// Moves the head, and its outline that the paws' shadows are cut to (it's drawn where the head is drawn).
+		const placed = ' translate(650px, 432px) scale(0.62) translate(-512px, 0px)';
+		const moveHead = (transform: string, ms: number) => {
+			set(head, transform, ms);
+			set(headOutline, transform + placed, ms);
+		};
+
 		// Raises the head and tips it back (1) or holds it upright (0). Tipping back shortens the head, moves the
 		// face up and the ears and tuft on top down, as they turn away: the tuft goes behind the head, so the copy
 		// in front fades out over the one behind. Seen from below, the snout shows more of its underside, nose and
 		// mouth sit higher on it, and the light catches the eyes higher up.
 		const tilt = (back: number, ms: number) => {
-			set(head, `translate(0px, ${-26 * back}px) scale(1, ${1 - 0.05 * back})`, ms);
+			moveHead(`translate(0px, ${-26 * back}px) scale(1, ${1 - 0.05 * back})`, ms);
 			move(face, 0, -22 * back, ms);
 			move(crown, 0, 20 * back, ms);
 			move(tuft, 0, 20 * back, ms);
@@ -69,7 +77,9 @@
 			tilt(0, 400);
 			await wait(between(500, 900));
 			const nod = [0, 30, 0, 18, 0].map((y) => ({ transform: `translate(0px, ${y}px)` }));
-			await head.animate(nod, { duration: 1000, easing: 'ease-in-out' }).finished;
+			const timing = { duration: 1000, easing: 'ease-in-out' };
+			headOutline.animate(nod.map(({ transform }) => ({ transform: transform + placed })), timing);
+			await head.animate(nod, timing).finished;
 			await wait(between(500, 1000));
 		};
 
@@ -115,7 +125,7 @@
 </script>
 
 <!-- The bear's head and paws, drawn from Design/make_bear.py in the iOS app's repository, shaded like the app icon -->
-<svg class="block w-full" viewBox="0 420 1300 604" aria-hidden="true" focusable="false">
+<svg class="absolute inset-0 size-full" viewBox="0 420 1300 495" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
       <stop offset="0" style="stop-color: var(--fur-light)"/>
@@ -142,6 +152,13 @@
       <stop offset="0.6" stop-color="#DDB58C"/>
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
+    <clipPath id="headAndShoulders">
+      <ellipse cx="650" cy="1160" rx="430" ry="250"/>
+      <path class="head" bind:this={headOutline} d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
+             C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
+             C84 760 39 600 64 420 C94 200 264 90 512 90 Z"
+            style="transform: translate(0px, -26px) scale(1, 0.95) translate(650px, 432px) scale(0.62) translate(-512px, 0px)"/>
+    </clipPath>
     <clipPath id="muzzleOutline">
       <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z"/>
@@ -196,13 +213,16 @@
              C566 744 458 744 428 736 Z" style="fill: var(--fur-shade)"/>
     </g>
   </g></g>
+  <!-- the paws' shadows, only where they fall on the bear -->
+  <g clip-path="url(#headAndShoulders)" style="fill: var(--fur-deep)" opacity="0.55">
+    <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(110 160) scale(0.85) translate(10 -16)"/>
+    <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(1300 0) scale(-1 1) translate(110 160) scale(0.85) translate(10 -16)"/>
+  </g>
   <g transform="translate(110 160) scale(0.85)">
-      <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(10 -16)" style="fill: var(--fur-deep)" opacity="0.55"/>
       <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" fill="url(#paw)"/>
       <path d="M250 846 C282 858 300 882 304 908 M302 866 C330 882 344 906 346 932 M342 904 C362 920 370 944 368 968"
             fill="none" stroke="#33251E" stroke-width="13" stroke-linecap="round"/></g>
   <g transform="translate(1300 0) scale(-1 1) translate(110 160) scale(0.85)">
-      <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" transform="translate(10 -16)" style="fill: var(--fur-deep)" opacity="0.55"/>
       <path d="M50 1060 C40 940 110 840 220 815 C310 796 392 830 408 892 C420 940 410 1000 396 1060 Z" fill="url(#paw)"/>
       <path d="M250 846 C282 858 300 882 304 908 M302 866 C330 882 344 906 346 932 M342 904 C362 920 370 944 368 968"
             fill="none" stroke="#33251E" stroke-width="13" stroke-linecap="round"/></g>
@@ -210,8 +230,7 @@
 
 <style>
 	.head {
-		transform-box: fill-box;
-		transform-origin: 50% 100%;
+		transform-origin: 0 1043px;
 	}
 
 	.underside {

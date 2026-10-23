@@ -43,7 +43,7 @@
 		</span>
 	</button>
 
-	<main class="mx-auto flex max-w-2xl flex-col items-center gap-12 px-6 pt-16 pb-12 text-center">
+	<main class="mx-auto flex max-w-2xl flex-col items-center gap-12 px-6 pt-16 pb-8 text-center">
 		<header class="flex flex-col items-center gap-6">
 			<img src={icon} alt="" width="160" height="160" class="rounded-[22.5%]" />
 			<h1 class="text-5xl font-bold text-accent">SchenkiBär</h1>
@@ -69,8 +69,8 @@
 		</section>
 	</main>
 
-	<!-- Braces himself on the bottom edge and looks up at the text -->
-	<div class="mx-auto mt-auto w-full max-w-md px-6">
+	<!-- Braces himself on the bottom edge and looks up at the text, in the space the text leaves -->
+	<div class="relative mx-auto min-h-28 w-full max-w-md flex-1">
 		<Bear />
 	</div>
 </div>
