@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/icon.png" width="128" alt="SchenkiBär app icon: a bear holding a present">
+  <img src=".github/app-icon-rounded.png" width="128" alt="SchenkiBär app icon: a bear holding a present">
 </p>
 
 # SchenkiBär – Privacy Policy
