@@ -107,40 +107,10 @@
 	});
 </script>
 
-<!-- The bear's head and paws, drawn from Design/make_bear.py in the iOS app's repository -->
+<!-- The bear's head and paws, drawn from Design/make_bear.py in the iOS app's repository, shaded like the app icon -->
 <svg class="block w-full" viewBox="0 420 1300 604" aria-hidden="true" focusable="false">
   <defs>
-    <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="560" fx="423" fy="369">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
     <radialGradient id="icon" gradientUnits="userSpaceOnUse" cx="490" cy="470" r="720" fx="404" fy="340">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="470" cy="730" r="330" fx="430" fy="671">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="pawLeft" gradientUnits="userSpaceOnUse" cx="320" cy="840" r="130" fx="304" fy="817">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="pawRight" gradientUnits="userSpaceOnUse" cx="690" cy="840" r="130" fx="674" fy="817">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="footLeft" gradientUnits="userSpaceOnUse" cx="350" cy="1010" r="150" fx="332" fy="983">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="footRight" gradientUnits="userSpaceOnUse" cx="640" cy="1010" r="150" fx="622" fy="983">
       <stop offset="0" style="stop-color: var(--fur-light)"/>
       <stop offset="0.55" style="stop-color: var(--fur)"/>
       <stop offset="1" style="stop-color: var(--fur-shade)"/>
@@ -150,22 +120,12 @@
       <stop offset="0.55" style="stop-color: var(--fur)"/>
       <stop offset="1" style="stop-color: var(--fur-shade)"/>
     </radialGradient>
-    <radialGradient id="ear" gradientUnits="userSpaceOnUse" cx="240" cy="170" r="170" fx="220" fy="139">
+    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="220" cy="180" r="162" fx="201" fy="151">
       <stop offset="0" style="stop-color: var(--fur-light)"/>
       <stop offset="0.55" style="stop-color: var(--fur)"/>
       <stop offset="1" style="stop-color: var(--fur-shade)"/>
     </radialGradient>
-    <radialGradient id="earRight" gradientUnits="userSpaceOnUse" cx="784" cy="170" r="170" fx="764" fy="139">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="iconEar" gradientUnits="userSpaceOnUse" cx="112" cy="102" r="150" fx="94" fy="75">
-      <stop offset="0" style="stop-color: var(--fur-light)"/>
-      <stop offset="0.55" style="stop-color: var(--fur)"/>
-      <stop offset="1" style="stop-color: var(--fur-shade)"/>
-    </radialGradient>
-    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="912" cy="102" r="150" fx="894" fy="75">
+    <radialGradient id="iconEarRight" gradientUnits="userSpaceOnUse" cx="804" cy="180" r="162" fx="785" fy="151">
       <stop offset="0" style="stop-color: var(--fur-light)"/>
       <stop offset="0.55" style="stop-color: var(--fur)"/>
       <stop offset="1" style="stop-color: var(--fur-shade)"/>
@@ -186,15 +146,15 @@
   <ellipse cx="650" cy="1160" rx="430" ry="250" fill="url(#shoulders)"/>
   <g class="head" bind:this={head} style="transform: translate(0px, -26px) scale(1, 0.95)"><g transform="translate(650 432) scale(0.62) translate(-512 0)">
     <g bind:this={crown[0]} style="transform: translate(0px, 20px)">
-    <circle cx="220" cy="180" r="140" fill="url(#ear)"/>
-    <circle cx="804" cy="180" r="140" fill="url(#earRight)"/>
+    <circle cx="220" cy="180" r="140" fill="url(#iconEar)"/>
+    <circle cx="804" cy="180" r="140" fill="url(#iconEarRight)"/>
     <ellipse cx="240" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
     <ellipse cx="784" cy="200" rx="78" ry="72" style="fill: var(--fur-deep)"/>
     </g>
         <path d="M512 90 C760 90 930 200 960 420 C985 600 940 760 860 840 L905 880 L830 878 L852 935 L770 905
              C700 960 600 985 512 985 C424 985 324 960 254 905 L172 935 L194 878 L119 880 L164 840
-             C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="url(#head)"/>
-    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" fill="url(#head)" bind:this={crown[1]} style="transform: translate(0px, 20px)"/>
+             C84 760 39 600 64 420 C94 200 264 90 512 90 Z" fill="url(#icon)"/>
+    <path d="M436 106 L462 60 L486 94 L512 34 L538 94 L562 60 L588 106 Z" bind:this={crown[1]} style="fill: var(--fur-shade); transform: translate(0px, 20px)"/>
     <g bind:this={face} style="transform: translate(0px, -22px)">
     <g bind:this={brows} style="transform: translate(0px, -32px)">
     <path d="M302 352 C320 302 382 284 420 314 C384 310 338 324 302 352 Z" style="fill: var(--fur-shade)"/>
@@ -208,8 +168,8 @@
     <circle cx="383" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     <circle cx="675" cy="439" r="7" fill="#FFFFFF" opacity="0.6"/>
     </g></g>
-        <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#head)"/>
-    <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#head)"/>
+        <ellipse cx="366" cy="500" rx="72" ry="44" fill="url(#icon)"/>
+    <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#icon)"/>
         <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="url(#muzzle)"/>
     <g clip-path="url(#muzzleOutline)"><g class="underside" bind:this={underside} style="transform: scale(1, 1.7)">
