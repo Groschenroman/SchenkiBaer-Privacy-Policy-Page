@@ -1,17 +1,38 @@
 @import 'tailwindcss';
 
-/* Colours of the iOS app's dark appearance */
-@theme {
-	--color-espresso: #15100d;
-	--color-cream: #f6eee3;
-	--color-accent: #b89cf2;
+/* Set on <html> by the script in app.html; dark unless the visitor or their system prefers light */
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* Colours of the iOS app */
+:root {
+	color-scheme: dark;
+	--page: #15100d;
+	--text: #f6eee3;
+	--accent: #b89cf2;
+	--fur-light: #755747;
+	--fur: #5e4639;
+	--fur-shade: #4a362c;
+	--fur-deep: #35251e;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--page: #f6eee3;
+	--text: #15100d;
+	--accent: #6e3fa3;
+	--fur-light: #8e6e5b;
+	--fur: #76594a;
+	--fur-shade: #5f4639;
+	--fur-deep: #45322a;
+}
+
+@theme inline {
+	--color-page: var(--page);
+	--color-text: var(--text);
+	--color-accent: var(--accent);
 	--font-sans: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
 }
 
-:root {
-	color-scheme: dark;
-}
-
 body {
-	@apply bg-espresso font-sans text-cream;
+	@apply bg-page font-sans text-text;
 }
