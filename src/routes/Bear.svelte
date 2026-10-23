@@ -4,6 +4,8 @@
 	let head: SVGGElement;
 	let crown: SVGElement[] = [];
 	let face: SVGGElement;
+	let underside: SVGGElement;
+	let nose: SVGGElement;
 	let brows: SVGGElement;
 	let gaze: SVGGElement;
 	let eyes: SVGGElement;
@@ -25,11 +27,14 @@
 			set(part, `translate(${x}px, ${y}px)`, ms);
 
 		// Raises the head and tips it back (1) or holds it upright (0). Tipping back shortens the head, moves the
-		// face up and the ears and tuft on top down, as they turn away.
+		// face up and the ears and tuft on top down, as they turn away. Seen from below, the snout shows more of its
+		// underside, and nose and mouth sit higher on it.
 		const tilt = (back: number, ms: number) => {
 			set(head, `translate(0px, ${-26 * back}px) scale(1, ${1 - 0.05 * back})`, ms);
 			move(face, 0, -22 * back, ms);
 			for (const part of crown) move(part, 0, 20 * back, ms);
+			set(underside, `scale(1, ${1 + 0.7 * back})`, ms);
+			move(nose, 0, -28 * back, ms);
 		};
 
 		// Looks up, raising the brows, and reads the text above, line by line: the eyes hop along a line,
@@ -170,6 +175,10 @@
       <stop offset="0.6" stop-color="#DDB58C"/>
       <stop offset="1" stop-color="#C4976E"/>
     </radialGradient>
+    <clipPath id="muzzleOutline">
+      <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
+             C340 702 320 630 340 562 C360 500 420 440 512 440 Z"/>
+    </clipPath>
   </defs>
   <radialGradient id="shoulders" gradientUnits="userSpaceOnUse" cx="620" cy="980" r="460">
     <stop offset="0" style="stop-color: var(--fur)"/><stop offset="1" style="stop-color: var(--fur-shade)"/>
@@ -203,12 +212,16 @@
     <ellipse cx="658" cy="500" rx="72" ry="44" fill="url(#head)"/>
         <path d="M512 440 C604 440 664 500 684 562 C704 630 684 702 602 728 C562 740 462 740 422 728
              C340 702 320 630 340 562 C360 500 420 440 512 440 Z" fill="url(#muzzle)"/>
+    <g clip-path="url(#muzzleOutline)"><g class="underside" bind:this={underside} style="transform: scale(1, 1.7)">
     <path d="M346 640 C366 700 438 738 512 738 C586 738 658 700 678 640
              C646 692 584 708 512 708 C440 708 378 692 346 640 Z" fill="#C4976E"/>
+    </g></g>
+    <g bind:this={nose} style="transform: translate(0px, -28px)">
         <path d="M436 522 C436 486 588 486 588 522 C588 562 548 594 512 598 C476 594 436 562 436 522 Z" fill="#2A211D"/>
     <ellipse cx="488" cy="510" rx="30" ry="11" fill="#4F433E"/>
         <path d="M458 622 C476 668 548 668 566 622"
           fill="none" stroke="#2A211D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
         <path d="M428 736 L448 774 L470 748 L490 790 L512 754 L534 790 L554 748 L576 774 L596 736
              C566 744 458 744 428 736 Z" style="fill: var(--fur-shade)"/>
     </g>
@@ -227,6 +240,11 @@
 
 <style>
 	.head {
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+	}
+
+	.underside {
 		transform-box: fill-box;
 		transform-origin: 50% 100%;
 	}
