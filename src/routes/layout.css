@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+/* Colours of the iOS app's dark appearance */
+@theme {
+	--color-espresso: #15100d;
+	--color-cream: #f6eee3;
+	--color-accent: #b89cf2;
+	--font-sans: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+}
+
+:root {
+	color-scheme: dark;
+}
+
+body {
+	@apply bg-espresso font-sans text-cream;
+}
